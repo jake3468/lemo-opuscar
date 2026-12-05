@@ -2,6 +2,17 @@
 
 This studio uses the Lemo-Opuscar library to make **vertical social reels**. `AGENTS.md`, `DIRECTOR.md` and `TECHNIQUE.md` still apply in full. This file adds the reel layer on top. **Where they conflict on format, length, pacing or delivery, this file wins**, unless the user asks for a landscape film.
 
+## 0. When `reels-studio` is in the session (the creator's home studio)
+
+If a `reels-studio` folder sits beside this one (`../reels-studio`), **it is in charge** and this library is only a source of extra looks:
+- **Its `REELS-PLAYBOOK.md` wins** over this file on everything except the picture style: language (Malayalam first), tone, research, length, the map view, the SFX hook in the first second, the cover, and the "Reels made" table (never repeat a topic; add every new reel there, then commit and push `reels-studio`).
+- **Voice = Gemini**, via `../reels-studio/00-setup/tools/tts_gemini.py`, then its `voice/trim.py` and `voice/align.py` (English) or the silence map (Malayalam). Kokoro (`core/tts/tts.py`) has no Malayalam: use it only for English and only if Gemini is unavailable.
+- **SFX**: reuse `../reels-studio/00-setup/engine/public/sfx/*.wav` (thud + chime hook at 0.0 s, riser → kaching on the reveal) alongside this library's `sfx.py`.
+- **Malayalam captions**: Noto Sans Malayalam, from `../reels-studio/00-setup/engine/node_modules/@fontsource/noto-sans-malayalam/` (copy the woff2 files into the film folder). Short on-screen labels stay in simple English.
+- **The map view** is still required: draw it in the chosen style (e.g. a neon outline of Kerala, a watercolor map). `../reels-studio/00-setup/engine/src/videos/kerala-fares/kerala.json` has the Kerala outline.
+- **Where the files go:** build in `films/<slug>/` here, then copy the final `<slug>.mp4` and `cover.jpg` to `../reels-studio/99-exports/` and keep a `../reels-studio/02-videos/<slug>/STATUS.md` noting "engine: lemo-opuscar, style: <name>".
+- Everything below (frame, safe zones, recomposing for 9:16, captions, delivery checks) still applies.
+
 ## 1. Defaults (unless the user says otherwise)
 
 | | Reel default | Why |
